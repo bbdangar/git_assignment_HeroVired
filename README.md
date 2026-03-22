@@ -85,11 +85,11 @@ git lfs track "*.bin"
 git add .gitattributes
 
 # create a 200MB+ file
-mkdir -p large_files
-dd if=/dev/urandom of=large_files/sample_220mb.bin bs=1m count=220
+mkdir large_files
+fsutil file createnew large_files/sample_220mb.bin 230686720
 
 git add large_files/sample_220mb.bin
-git commit -m "Add 220MB binary tracked with Git LFS"
+git commit -m "Add 220MB binary file tracked by Git LFS"
 git push origin lfs
 ```
 
@@ -99,10 +99,12 @@ git clone <repo-url>
 cd git_assignment_HeroVired
 git checkout lfs
 git lfs ls-files
-ls -lh large_files/sample_220mb.bin
+dir large_files\sample_220mb.bin
 ```
 
-Note: On this machine, `git-lfs` installation is currently blocked by a long Homebrew dependency build process. The exact commands are documented above and should be executed once `git-lfs` is available.
+Verification result:
+- `git lfs ls-files` shows: `0e0dd8cad2 * large_files/sample_220mb.bin`
+- Binary size on disk: `230686720` bytes (> 200MB)
 
 ## Q3: Geometry Calculator with Git Stash
 
