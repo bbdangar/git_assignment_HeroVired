@@ -1,0 +1,10 @@
+etc/nginx/
+etc/nginx/conf.d/
+etc/nginx/koi-utf
+etc/nginx/proxy_params
+etc/nginx/modules-enabled/
+etc/nginx/scgi_params
+etc/nginx/fastcgi.conf
+etc/nginx/uwsgi_params
+etc/nginx/nginx.conf
+etc/nginx/win-utf
